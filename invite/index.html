@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="毛孩村邀請">
+<meta property="og:description" content="打開 App，一起照顧毛孩。">
+<title>毛孩村邀請</title>
+<style>
+  body { margin: 0; background: #FFF8E7; color: #2B2118; font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 32px 20px; display: grid; gap: 16px; }
+  h1 { font-size: 24px; margin: 0; }
+  p, ol { margin: 0; }
+  .button { display: block; box-sizing: border-box; width: 100%; padding: 14px; border: 3px solid #2B2118; box-shadow: 3px 3px 0 #2B2118; font: inherit; font-weight: 800; text-align: center; text-decoration: none; color: #2B2118; background: #FFF; cursor: pointer; }
+  .main { background: #E8833A; }
+  .muted { color: #6F6153; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🐾 毛孩村邀請</h1>
+  <div id="ok" style="display:grid;gap:16px">
+    <p>家人邀請你一起照顧毛孩。</p>
+    <a id="open" class="button main" href="#">打開毛孩村 App</a>
+    <p class="muted"><b>按了沒反應？</b></p>
+    <ol class="muted">
+      <li>還沒安裝 App 的話，請跟邀請你的人要安裝連結，裝好再回來按一次。</li>
+      <li>已經安裝的話，按下面的按鈕複製，再到 App 首頁按「我有邀請連結」貼上。</li>
+    </ol>
+    <button id="copy" class="button" type="button">複製邀請連結</button>
+  </div>
+  <p id="bad" hidden>這個連結不完整，請對方重新傳一次邀請。</p>
+</main>
+<script>
+  // The code is after "#", so it stays in the browser and is never sent to the web host.
+  function show() {
+    var m = location.hash.match(/^#([0-9a-f]{32})$/i);
+    document.getElementById('ok').style.display = m ? 'grid' : 'none';
+    document.getElementById('bad').hidden = !!m;
+    if (m) document.getElementById('open').href = 'maohai://invite/' + m[1].toLowerCase();
+  }
+  show();
+  addEventListener('hashchange', show);
+  document.getElementById('copy').addEventListener('click', function () {
+    var button = this;
+    navigator.clipboard.writeText(location.href).then(
+      function () { button.textContent = '已複製'; },
+      function () { prompt('請複製這個連結：', location.href); }
+    );
+  });
+</script>
+</body>
+</html>
