@@ -1,1 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]),n=r(d[1]),u=r(d[2]);function c(){const{petId:c}=(0,t.useLocalSearchParams)();return(0,u.jsx)(n.MedForm,{petId:c,initial:n.EMPTY_MED})}},923,[232,969,24]);
