@@ -34,6 +34,7 @@
   </div>
   <p id="bad" hidden>這個連結不完整，請對方重新傳一次。</p>
 </main>
+<script src="mix.js"></script>
 <script>
   // Everything on the card is in the link after "#", which is never sent to the web host:
   // <picture>.<yyyymmdd>.<name>, made by src/lib/villagerLink.ts. Nothing is looked up.
@@ -48,14 +49,16 @@
 
   function read() {
     var m = location.hash.match(/^#(dog|cat)-([a-z-]+)\.(\d{4})(\d\d)(\d\d)\.([^.]+)$/);
-    var coat = m && Object.prototype.hasOwnProperty.call(COATS[m[1]], m[2]) && COATS[m[1]][m[2]];
+    // A coat put together from parts has no picture here; mix.js draws it.
+    var mix = m && m[2].indexOf('mix-') === 0 && window.petPicture(m[1] + '-' + m[2]);
+    var coat = mix ? '自己組合' : m && Object.prototype.hasOwnProperty.call(COATS[m[1]], m[2]) && COATS[m[1]][m[2]];
     if (!coat) return null;
     try {
       var name = decodeURIComponent(m[6]).trim().slice(0, 30);
     } catch (e) {
       return null;
     }
-    return name ? { name: name, picture: m[1] + '-' + m[2], coat: coat + '的' + (m[1] === 'dog' ? '狗' : '貓'), date: m[3] + '/' + m[4] + '/' + m[5] } : null;
+    return name ? { name: name, src: mix || m[1] + '-' + m[2] + '.png', mix: !!mix, coat: coat + '的' + (m[1] === 'dog' ? '狗' : '貓'), date: m[3] + '/' + m[4] + '/' + m[5] } : null;
   }
 
   function load(src) {
@@ -67,7 +70,7 @@
     });
   }
 
-  function draw(card, yard, pet) {
+  function draw(card, yard, image) {
     var c = document.createElement('canvas');
     c.width = W;
     c.height = H;
@@ -77,7 +80,11 @@
     g.fillRect(0, 0, W, H);
     var top = PICTURE - yard.height * CELL + 160; // less sky and grass, the pet in the middle
     g.drawImage(yard, (W - yard.width * CELL) / 2, top, yard.width * CELL, yard.height * CELL);
-    g.drawImage(pet, (W - pet.width * CELL) / 2, PICTURE - 60 - pet.height * CELL, pet.width * CELL, pet.height * CELL);
+    // A mixed one comes five screen pixels to a drawn one, with more room around the 80 x 62 of the others.
+    var room = card.mix ? { w: 100, h: 76, left: 10, top: 14 } : { w: image.width, h: image.height, left: 0, top: 0 };
+    var x = (W - (card.mix ? 80 : room.w) * CELL) / 2 - room.left * CELL;
+    var y = PICTURE - 60 - (card.mix ? 62 : room.h) * CELL - room.top * CELL;
+    g.drawImage(image, x, y, room.w * CELL, room.h * CELL);
     g.fillStyle = '#FFF4D6';
     g.fillRect(0, PICTURE, W, H - PICTURE);
     g.fillStyle = INK;
@@ -107,7 +114,7 @@
     el('bad').hidden = !!card;
     el('title').textContent = card ? card.name + '搬進村子了' : '毛孩村村民';
     if (!card) return;
-    Promise.all([load('yard.png'), load(card.picture + '.png')]).then(function (images) {
+    Promise.all([load('yard.png'), load(card.src)]).then(function (images) {
       var canvas = draw(card, images[0], images[1]);
       canvas.toBlob(function (blob) {
         file = new File([blob], '毛孩村-' + card.name.replace(/[\\/:*?"<>|]/g, '') + '.png', { type: 'image/png' });
