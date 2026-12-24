@@ -48,17 +48,17 @@
   var el = function (id) { return document.getElementById(id); };
 
   function read() {
-    var m = location.hash.match(/^#(dog|cat)-([a-z-]+)\.(\d{4})(\d\d)(\d\d)\.([^.]+)$/);
+    var m = location.hash.match(/^#(dog|cat|snake|gecko)-([a-z-]+)\.(\d{4})(\d\d)(\d\d)\.([^.]+)$/);
     // A coat put together from parts has no picture here; mix.js draws it.
     var mix = m && m[2].indexOf('mix-') === 0 && window.petPicture(m[1] + '-' + m[2]);
-    var coat = mix ? '自己組合' : m && Object.prototype.hasOwnProperty.call(COATS[m[1]], m[2]) && COATS[m[1]][m[2]];
+    var coat = mix ? '自己組合' : m && Object.prototype.hasOwnProperty.call(COATS[m[1]] || {}, m[2]) && COATS[m[1]][m[2]];
     if (!coat) return null;
     try {
       var name = decodeURIComponent(m[6]).trim().slice(0, 30);
     } catch (e) {
       return null;
     }
-    return name ? { name: name, src: mix || m[1] + '-' + m[2] + '.png', mix: !!mix, coat: coat + '的' + (m[1] === 'dog' ? '狗' : '貓'), date: m[3] + '/' + m[4] + '/' + m[5] } : null;
+    return name ? { name: name, src: mix || m[1] + '-' + m[2] + '.png', mix: !!mix, coat: m[1] === 'dog' || m[1] === 'cat' ? coat + '的' + (m[1] === 'dog' ? '狗' : '貓') : m[1] === 'snake' ? '蛇' : '守宮', date: m[3] + '/' + m[4] + '/' + m[5] } : null;
   }
 
   function load(src) {
