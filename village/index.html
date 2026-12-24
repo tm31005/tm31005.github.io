@@ -14,7 +14,8 @@
   h1 { font-size: 24px; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
   p { margin: 0; }
   img { display: block; width: 100%; }
-  .button { display: block; box-sizing: border-box; width: 100%; padding: 13px; border: 3px solid #2B2118; box-shadow: 3px 3px 0 #2B2118; font: inherit; font-weight: 800; text-align: center; text-decoration: none; color: #2B2118; background: #FFF; cursor: pointer; }
+  .button { display: block; box-sizing: border-box; width: 100%; padding: 14px; border: 2px solid #2B2118; box-shadow: inset 3px 3px 0 rgba(255,255,255,.45), inset -3px -3px 0 rgba(43,33,24,.18), 3px 3px 0 #2B2118; font: inherit; font-weight: 800; text-align: center; text-decoration: none; color: #2B2118; background: #FFFEFA; cursor: pointer; }
+  .button:active { transform: translate(3px, 3px); box-shadow: inset 3px 3px 0 rgba(255,255,255,.45), inset -3px -3px 0 rgba(43,33,24,.18); }
   .main { background: #E8833A; }
   .muted { color: #655849; font-size: 15px; }
   [hidden] { display: none !important; }
@@ -38,10 +39,10 @@
   // <picture>.<yyyymmdd>.<name>, made by src/lib/villagerLink.ts. Nothing is looked up.
   var COATS = {
     dog: { orange: '橘白', cream: '奶油', white: '白色', brown: '棕色', 'black-white': '黑白', 'black-tan': '黑棕', brindle: '虎斑', patched: '花斑' },
-    cat: { 'grey-tabby': '灰虎斑', 'orange-tabby': '橘虎斑', 'cream-tabby': '奶油虎斑', grey: '灰色', white: '白色', black: '黑色', tuxedo: '賓士', calico: '三花', ragdoll: '布偶' }
+    cat: { 'grey-tabby': '灰虎斑', 'orange-tabby': '橘虎斑', 'cream-tabby': '奶油虎斑', grey: '灰色', white: '白色', black: '黑色', tuxedo: '賓士', calico: '三花', ragdoll: '布偶', 'minuet-orange': '橘色小步舞曲', 'minuet-cream': '奶油小步舞曲' }
   };
   var INK = '#2B2118', FONT = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif';
-  var W = 1080, PICTURE = 840, H = 1110, CELL = 16;
+  var W = 1080, PICTURE = 840, H = 1110, CELL = 8;
   var file = null;
   var el = function (id) { return document.getElementById(id); };
 
@@ -72,12 +73,12 @@
     c.height = H;
     var g = c.getContext('2d');
     g.imageSmoothingEnabled = false;
-    g.fillStyle = '#FFF';
+    g.fillStyle = '#FFF4D6';
     g.fillRect(0, 0, W, H);
     var top = PICTURE - yard.height * CELL + 160; // less sky and grass, the pet in the middle
-    for (var x = (W - yard.width * CELL * 3) / 2; x < W; x += yard.width * CELL) g.drawImage(yard, x, top, yard.width * CELL, yard.height * CELL);
-    g.drawImage(pet, (W - pet.width * CELL) / 2, PICTURE - 90 - pet.height * CELL, pet.width * CELL, pet.height * CELL);
-    g.fillStyle = '#FFF';
+    g.drawImage(yard, (W - yard.width * CELL) / 2, top, yard.width * CELL, yard.height * CELL);
+    g.drawImage(pet, (W - pet.width * CELL) / 2, PICTURE - 60 - pet.height * CELL, pet.width * CELL, pet.height * CELL);
+    g.fillStyle = '#FFF4D6';
     g.fillRect(0, PICTURE, W, H - PICTURE);
     g.fillStyle = INK;
     g.fillRect(0, PICTURE, W, 10);
